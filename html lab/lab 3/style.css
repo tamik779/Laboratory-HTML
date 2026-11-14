@@ -1,0 +1,135 @@
+:root{
+    --main-color:#1a365d;
+    --text-color:#333333;
+    --background-color:#f4f4f4;
+    --accent-color:#ffd700;
+}
+html{
+    font-size:16px;
+}
+*{
+    box-sizing: border-box;
+}
+body{
+    margin:0;
+    font-family: Arial,sans-serif;
+    font-size: 16px;
+    color:var(--text-color);
+    background-color:var(--background-color);
+}
+h1{
+    font-size: 2rem;
+    color:#1a365d;
+}
+h2{
+    font-size:1.625rem;
+    color:#2c5282;
+}
+h3{
+    font-size:1.375rem;
+    color:#2f855a;
+}
+h4{
+    font-size:1.25rem;
+    color:#805ad5;
+}
+h5{
+    font-size:1.125rem;
+    color:#c05621;
+}
+h6{
+    font-size:1rem;
+    color:#718096;
+}
+p{
+    text-align:justify;
+    line-height:1.5;
+}
+ul{
+    list-style-type:square;
+}
+a{
+    color:blue;
+    text-decoration:none;
+}
+a:hover{
+    color:red;
+    text-decoration:underline;
+}
+.important{
+    color:red;
+    font-weight:bold;
+}
+.highlight{
+    background-color:yellow;
+}
+h1,h2,h3,h4,h5,h6{
+    font-family:'Montserrat',sans-serif;
+}
+nav{
+    background-color:var(--main-color);
+    padding:15px;
+}
+nav ul{
+    display:flex;
+    list-style-type:none;
+    margin:0;
+    padding:0;
+    gap:25px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+nav a:hover{
+    color:var(--accent-color);
+    text-decoration:underline;
+}
+blockquote{
+    font-style:italic;
+    margin:20px;
+    padding:15px;
+    border-left:4px solid #1a365d;
+    background-color:#e8eef5;
+}
+header{
+    background-color:#dbeafe;
+    padding:20px;
+}
+main{
+    background0color:#ffffff;
+    padding:20px;
+}
+section{
+    background-color:#f0fff4;
+    padding:15px;
+    margin-bottom:20px;
+}
+article{
+    background-color:#fffaf0;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #dddddd;
+}
+aside{
+    background-color:#fef3c7;
+    padding:15px;
+    border-left:4 px solid #d69e2e;
+}
+footer{
+    background-color:#1a365d;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+a:visited{
+    color:purple;
+}
+a:hover{
+    color:red;
+    text-decoration:undefline;
+}
+a:active{
+    color:orange;
+}
