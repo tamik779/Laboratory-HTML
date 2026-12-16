@@ -1,0 +1,213 @@
+/* ЛР №4. CSS Grid + Flexbox. Сохранение исходной палитры сайта о Miyagi. */
+:root {
+    --main-color: #1a365d;
+    --text-color: #333333;
+    --background-color: #f4f4f4;
+    --accent-color: #ffd700;
+    --panel-color: #f0fff4;
+    --card-color: #fffaf0;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "header" "main" "footer";
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 16px;
+    color: var(--text-color);
+    background: var(--background-color);
+}
+header { grid-area: header; background: #dbeafe; padding: 20px clamp(16px, 4vw, 40px); }
+header h1 { margin: 0 0 18px; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--main-color); }
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; }
+h2 { font-size: 1.625rem; color: #2c5282; }
+h3 { font-size: 1.375rem; color: #2f855a; }
+h4 { font-size: 1.25rem; color: #805ad5; }
+h5 { font-size: 1.125rem; color: #c05621; }
+h6 { font-size: 1rem; color: #718096; }
+p { line-height: 1.6; text-align: justify; }
+ul { list-style-type: square; }
+a { color: #174ea6; text-decoration: none; }
+a:hover { color: #b42318; text-decoration: underline; }
+a:visited { color: #5b3f91; }
+a:active { color: #d97706; }
+.important { color: #b42318; font-weight: 700; }
+.highlight { display: inline-block; padding: 6px 12px; color: #1a365d; background: #fff3a6; border-radius: 6px; }
+
+/* Flexbox: горизонтальное меню, перенос пунктов при нехватке ширины. */
+nav { background: var(--main-color); padding: 12px 16px; border-radius: 10px; }
+nav ul {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav li { margin: 0; }
+nav a { display: block; padding: 8px 10px; color: #fff; font-weight: 700; border-radius: 6px; }
+nav a:visited { color: #fff; }
+nav a:hover, nav a:focus-visible { color: var(--accent-color); background: #294b78; text-decoration: none; }
+
+/* Grid: основной контент и боковая колонка. */
+main {
+    grid-area: main;
+    width: min(100%, 1440px);
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 32px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    grid-auto-flow: row;
+    align-content: start;
+    gap: 20px;
+    background: #fff;
+}
+main > section, main > article { min-width: 0; grid-column: 1; }
+main > aside { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+section {
+    min-width: 0;
+    padding: 18px;
+    margin: 0 0 2px;
+    background: var(--panel-color);
+    border-radius: 10px;
+}
+article {
+    min-width: 0;
+    padding: 16px;
+    margin: 0 0 14px;
+    background: var(--card-color);
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+aside {
+    padding: 18px;
+    background: #fef3c7;
+    border-left: 4px solid #d69e2e;
+    border-radius: 8px;
+}
+aside h2 { margin-top: 0; font-size: 1.25rem; }
+figure { margin: 12px 0; }
+img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+blockquote {
+    font-style: italic;
+    margin: 20px 0;
+    padding: 15px;
+    border-left: 4px solid var(--main-color);
+    background: #e8eef5;
+    border-radius: 0 8px 8px 0;
+}
+footer { grid-area: footer; padding: 18px 24px; color: #fff; background: var(--main-color); text-align: center; }
+footer p { margin: 0; }
+
+/* Страница биографии: Grid из двух колонок «фото + текст». */
+#bio {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) minmax(0, 1.4fr);
+    gap: 18px;
+    align-items: start;
+}
+#bio > h2 { grid-column: 1 / -1; margin: 0; }
+#bio > figure { grid-column: 1; grid-row: 2; }
+#bio > article { grid-column: 2; grid-row: 2; }
+
+/* Главная: Flexbox для ряда информационных блоков. */
+#intro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 20px; }
+#intro > h2, #intro > figure { flex: 1 1 100%; }
+#intro > figure { margin: 0; }
+#intro > figure img { width: min(100%, 520px); }
+#intro > p:not(.important) { flex: 1 1 260px; }
+#intro > p.important { flex: 1 1 100%; }
+main > article { grid-column: 1; }
+
+/* Автоматическая Grid-сетка для галереи изображений и списков. */
+#gallery > article {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+    align-items: start;
+}
+#gallery figure { margin: 0; }
+#gallery img { width: 100%; }
+#popular ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px 22px;
+    padding-left: 22px;
+}
+#popular li { padding: 8px 10px; background: #fff; border: 1px solid #e3e7ed; border-radius: 6px; }
+
+/* ==========================================================
+   ЛР №5. Адаптивная вёрстка и медиазапросы
+   Базовые правила рассчитаны на большие экраны (desktop).
+   ========================================================== */
+html { font-size: 16px; }
+body { overflow-x: hidden; }
+header, main, footer { min-width: 0; }
+main { width: min(100%, 1440px); }
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+.nav-toggle, .nav-toggle-label { display: none; }
+.nav-list { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; gap: .5rem 1.25rem; }
+
+/* Резиновая галерея: число колонок зависит от доступной ширины. */
+#gallery > article { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+#popular ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+
+/* Планшеты: 768–1023 px. Уменьшаем боковые отступы и ширину сайдбара. */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    html { font-size: 15px; }
+    header { padding: 1.1rem 1.5rem; }
+    main { grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem); padding: 1.25rem; gap: 1rem; }
+    nav ul { gap: .35rem .7rem; }
+    nav a { padding: .55rem .65rem; }
+    #bio { grid-template-columns: minmax(9rem, .8fr) minmax(0, 1.4fr); }
+    #gallery > article { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+}
+
+/* Телефоны: менее 768 px. Контент становится одноколоночным,
+   меню раскрывается CSS-переключателем без JavaScript. */
+@media screen and (max-width: 767px) {
+    html { font-size: 15px; }
+    header { padding: 1rem; }
+    header h1 { margin-bottom: 1rem; font-size: 1.55rem; line-height: 1.25; }
+    main { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: .85rem; }
+    main > section, main > article, main > aside { grid-column: 1; grid-row: auto; }
+    main > aside { display: block; }
+    #bio { grid-template-columns: minmax(0, 1fr); }
+    #bio > h2, #bio > figure, #bio > article { grid-column: 1; grid-row: auto; }
+    #bio > figure img { width: min(100%, 26rem); }
+    #intro { gap: .75rem; }
+    #gallery > article { grid-template-columns: minmax(0, 1fr); }
+    #popular ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    section, article, aside { padding: 1rem; }
+    p { text-align: left; }
+
+    .nav-toggle-label { display: flex; width: 2.8rem; height: 2.5rem; margin: .25rem auto 0; flex-direction: column; justify-content: center; align-items: center; gap: .32rem; cursor: pointer; border: 1px solid rgba(255,255,255,.55); border-radius: .4rem; }
+    .nav-toggle-label span { display: block; width: 1.35rem; height: 2px; background: #fff; }
+    .nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .nav-list { display: none; flex-direction: column; align-items: stretch; gap: .25rem; padding-top: .65rem; }
+    .nav-list a { text-align: center; }
+    .nav-toggle:checked ~ .nav-list { display: flex; }
+    .nav-toggle:focus-visible ~ .nav-toggle-label { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+}
+
+/* Узкие телефоны: менее 480 px. Дополнительно сокращаем отступы,
+   а список песен и карточки переводим в одну колонку. */
+@media screen and (max-width: 479px) {
+    html { font-size: 14px; }
+    header { padding: .85rem .75rem; }
+    header h1 { font-size: 1.35rem; }
+    main { padding: .75rem; gap: .7rem; }
+    section, article, aside { padding: .8rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    #popular ul { grid-template-columns: minmax(0, 1fr); }
+    footer { padding: .85rem; }
+    footer .highlight { display: block; }
+}
